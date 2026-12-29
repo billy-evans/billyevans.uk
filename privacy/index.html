@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080C" />
+  <title>MediaHub — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #07080C;
+      --surface: #0F1219;
+      --elevated: #171C28;
+      --accent: #E50914;
+      --blue: #3B82F6;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 2.25rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-decoration: none;
+      margin-bottom: 1rem;
+    }
+    h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+    .updated { color: var(--dim); font-size: 0.85rem; margin: 0 0 1.75rem; }
+    h2 { margin: 1.6rem 0 0.5rem; font-size: 1.1rem; color: var(--text); }
+    p, li { color: var(--muted); font-size: 0.95rem; }
+    ul { padding-left: 1.25rem; }
+    a { color: var(--blue); }
+    @media (max-width: 600px) { main { padding: 1.4rem 1.2rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/">BILLY EVANS · MEDIAHUB</a>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 2026</p>
+
+    <p>MediaHub TV, MediaHub Mobile, and MediaHub Desktop Launcher are open-source companion clients for your own self-hosted MediaHub personal media server. All data remains strictly on the server you own and control.</p>
+
+    <h2>1. Data Collected &amp; Storage</h2>
+    <ul>
+      <li><strong>User &amp; Profile Preferences:</strong> Login credentials (hashed), watch progress, subtitles preferences, and UI layout settings are stored exclusively on your self-hosted MediaHub server.</li>
+      <li><strong>Device Diagnostics (Optional):</strong> Connected apps may report device model, app version, active screen, and memory/cache metrics strictly to your own MediaHub server so you can manage your devices.</li>
+      <li><strong>Zero Third-Party Tracking:</strong> MediaHub apps contain no advertising SDKs, no third-party analytics trackers, and never sell, rent, or share user data with any third party.</li>
+    </ul>
+
+    <h2>2. Data Encryption &amp; Security</h2>
+    <p>All communication between MediaHub clients and remote servers supports HTTPS/TLS encryption in transit.</p>
+
+    <h2>3. Data Deletion &amp; Control</h2>
+    <p>Because MediaHub is completely self-hosted, the server administrator can inspect, export, or permanently delete any account, profile, or device record at any time directly from their server.</p>
+
+    <h2>4. Open-Source Transparency &amp; Contact</h2>
+    <p>Source code is publicly auditable at <a href="https://github.com/billy-evans/mediahub" target="_blank" rel="noopener">github.com/billy-evans/mediahub</a>. For privacy inquiries, open an issue in the repository or contact the developer via <a href="https://billyevans.uk">billyevans.uk</a>.</p>
+  </main>
+</body>
+</html>

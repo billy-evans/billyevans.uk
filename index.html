@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080C" />
+  <title>Billy Evans — Independent Software Developer</title>
+  <style>
+    :root {
+      --bg: #07080C;
+      --surface: #0F1219;
+      --elevated: #171C28;
+      --hover: #1F2534;
+      --accent: #E50914;
+      --blue: #3B82F6;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --ok: #10B981;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover { background: var(--hover); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+      flex: 1;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: var(--text);
+    }
+    h1 {
+      margin: 0.85rem 0 0.6rem;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.2;
+    }
+    .lead {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      max-width: 640px;
+      font-size: 1rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+    .card h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.02rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="/"><span class="brand-dot"></span>BILLY EVANS</a>
+      <nav class="nav-links">
+        <a class="btn" href="https://github.com/billy-evans/mediahub" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="/privacy">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">Independent Developer · Open Source</span>
+      <h1>MediaHub — Personal Media Server &amp; Multi-Device Suite</h1>
+      <p class="lead">
+        Native Kotlin &amp; Jetpack Compose apps for Android TV and Android mobile, paired with a self-hosted Node.js media server and cross-platform desktop launcher.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/billy-evans/mediahub" target="_blank" rel="noopener">View Source on GitHub</a>
+        <a class="btn" href="https://github.com/billy-evans/mediahub/releases" target="_blank" rel="noopener">Latest Releases</a>
+        <a class="btn" href="/privacy">Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>MediaHub TV (Android TV)</h2>
+        <p>Built with Kotlin, Jetpack Compose, and ExoPlayer for 10-foot living room navigation, smooth D-pad focus, and live layout customisation.</p>
+      </article>
+      <article class="card">
+        <h2>MediaHub Mobile</h2>
+        <p>Android companion app for monitoring your self-hosted MediaHub server, storage health, and remote TV fleet.</p>
+      </article>
+      <article class="card">
+        <h2>MediaHub Desktop Launcher</h2>
+        <p>Cross-platform launcher for Windows, macOS, and Linux with built-in auto-updates and unified access to your personal server.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Billy Evans &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="https://github.com/billy-evans/mediahub" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+</body>
+</html>
