@@ -1263,14 +1263,14 @@
           <div class="kpi-s" id="kpiRemainingSub">12 in Ch 4 · 10 in Ch 5</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">100% Checklist</div>
-          <div class="kpi-v" id="kpi100Done">0 / 35</div>
-          <div class="kpi-s">Official milestones met</div>
+          <div class="kpi-k">Est. Time to Credits</div>
+          <div class="kpi-v" id="kpiStoryEta" style="color: var(--cyan);">--</div>
+          <div class="kpi-s" id="kpiStoryEtaSub">Main story critical path</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">Missable Content</div>
-          <div class="kpi-v" style="color: #6EE7B7;">None</div>
-          <div class="kpi-s">Free-roam unlocks post-story</div>
+          <div class="kpi-k">Est. Time to 100%</div>
+          <div class="kpi-v" id="kpi100Eta" style="color: #6EE7B7;">--</div>
+          <div class="kpi-s" id="kpi100Done">0 / 35 milestones met</div>
         </div>
       </div>
 
@@ -1838,6 +1838,55 @@
         return Math.max(0, Math.min(req.max, Number(state.comp[req.id] || 0)));
       }
 
+      function getStoryEtaHours() {
+        const weights = { ch1: 0.48, ch2: 0.50, ch3: 0.55, ch4: 0.58, ch5: 0.72 };
+        let hrs = 0;
+        CHAPTERS.forEach(function (ch) {
+          const w = weights[ch.id] || 0.55;
+          ch.missions.forEach(function (m) {
+            if (!state.missions[m.id]) hrs += w;
+          });
+        });
+        return hrs;
+      }
+
+      function getChapterEtaHours(ch) {
+        const weights = { ch1: 0.48, ch2: 0.50, ch3: 0.55, ch4: 0.58, ch5: 0.72 };
+        const w = weights[ch.id] || 0.55;
+        let rem = 0;
+        ch.missions.forEach(function (m) { if (!state.missions[m.id]) rem++; });
+        return rem * w;
+      }
+
+      function get100SideEtaHours() {
+        // Weighted ~135h across the 34 non-story 100% requirements (total 100% ~180-200h)
+        const weights = {
+          r_optional: 18, r_animals: 6, r_vehicles: 7,
+          r_meditation: 2, r_shooting: 5,
+          r_gangs: 8, r_banks: 5, r_payday: 1.5, r_smash: 4, r_stickups: 3.5, r_vaults: 3, r_tyrone: 2, r_yasmani: 2, r_randy: 3.5,
+          r_cards: 5, r_books: 3, r_flamingos: 6, r_playlists: 1.5, r_hoops: 4, r_styles: 3, r_waink: 5,
+          r_underwater: 4.5, r_kenton: 3,
+          r_stunts: 6, r_knife: 2.5, r_base: 2, r_bridges: 4.5, r_races: 4.5, r_racegolds: 2.5, r_drones: 4, r_pool: 1, r_golf: 0.8, r_arcade: 1.5,
+          r_challenges: 7, r_bret: 3.5, r_weapons: 2
+        };
+        let hrs = 0;
+        ALL_REQS.forEach(function (r) {
+          if (r.autoStory) return;
+          const val = getReqValue(r);
+          const remRatio = Math.max(0, 1 - val / r.max);
+          hrs += (weights[r.id] || 2) * remRatio;
+        });
+        return hrs;
+      }
+
+      function formatEtaRange(hrs) {
+        if (hrs <= 0.05) return "Complete!";
+        if (hrs < 1) return "< 1 hr";
+        const lo = Math.max(1, Math.round(hrs * 0.85));
+        const hi = Math.max(lo + 1, Math.round(hrs * 1.18));
+        return "~" + lo + "–" + hi + " hrs";
+      }
+
       function get100Stats() {
         const total = ALL_REQS.length;
         let done = 0;
@@ -1940,7 +1989,13 @@
           return (c.total - c.done) + " in Ch " + Number(c.ch.num);
         });
         document.getElementById("kpiRemainingSub").textContent = remParts.length ? remParts.join(" · ") : "All chapters complete!";
-        document.getElementById("kpi100Done").textContent = cStats.done + " / " + cStats.total;
+
+        const storyHrs = getStoryEtaHours();
+        const sideHrs = get100SideEtaHours();
+        document.getElementById("kpiStoryEta").textContent = formatEtaRange(storyHrs);
+        document.getElementById("kpiStoryEtaSub").textContent = storyHrs <= 0.05 ? "Credits rolled!" : "Main story critical path";
+        document.getElementById("kpi100Eta").textContent = formatEtaRange(storyHrs + sideHrs);
+        document.getElementById("kpi100Done").textContent = cStats.done + " / " + cStats.total + " milestones met";
 
         renderNextUp();
         renderOverviewPhases();
@@ -2059,6 +2114,9 @@
           card.id = "chapter-" + ch.id;
           card.className = "chapter-card" + (isComplete ? " is-complete" : "") + (isOpen ? " open" : "");
 
+          const chEta = getChapterEtaHours(ch);
+          const chEtaStr = isComplete ? "Complete" : formatEtaRange(chEta) + " left";
+
           const head = document.createElement("button");
           head.type = "button";
           head.className = "chapter-head";
@@ -2067,7 +2125,7 @@
               '<span class="ch-num">' + (isComplete ? "✓" : ch.num) + '</span>' +
               '<div>' +
                 '<div class="ch-title">' + ch.title + '</div>' +
-                '<div class="ch-meta">' + ch.region + ' · ' + ch.missions.length + ' missions</div>' +
+                '<div class="ch-meta">' + ch.region + ' · ' + ch.missions.length + ' missions · ' + chEtaStr + '</div>' +
               '</div>' +
             '</div>' +
             '<div class="ch-right">' +
