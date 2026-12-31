@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06070B" />
+  <title>GTA VI Release Tracker — billyevans.uk</title>
+  <meta name="description" content="Live Grand Theft Auto VI release tracker, high-precision countdown, delay chronology, platform matrix, official trailers, Leonida dossier, and launch readiness checklist." />
+  <meta property="og:title" content="GTA VI Release Tracker — billyevans.uk" />
+  <meta property="og:description" content="Live Grand Theft Auto VI countdown, wait telemetry, official timeline, PC port watch, and Leonida dossier." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://billyevans.uk/gta6/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070B;
+      --bg-soft: #0A0D14;
+      --surface: #0D111B;
+      --surface-2: #121725;
+      --surface-3: #181F31;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --pink: #EC2F89;
+      --coral: #FF6B4A;
+      --cyan: #22D3EE;
+      --amber: #F59E0B;
+      --green: #10B981;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(1000px 520px at 14% -6%, rgba(236, 47, 137, 0.14), transparent 62%),
+        radial-gradient(880px 480px at 88% -4%, rgba(34, 211, 238, 0.11), transparent 60%),
+        linear-gradient(180deg, rgba(255, 107, 74, 0.03) 0%, transparent 28%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 7, 11, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--pink), var(--coral));
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      box-shadow: 0 0 18px rgba(236, 47, 137, 0.35);
+    }
+
+    .brand-sub {
+      color: var(--dim);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.44rem 0.78rem;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-3);
+      border-color: var(--border-hover);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--pink), #D61E76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(236, 47, 137, 0.25);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      text-decoration: none;
+    }
+
+    /* Layout Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .sec-note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Hero Command Center */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(155deg, rgba(236, 47, 137, 0.11) 0%, rgba(13, 17, 27, 0.96) 44%, rgba(34, 211, 238, 0.08) 100%);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2.25rem 2rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-horizon {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(236, 47, 137, 0.14);
+      border: 1px solid rgba(236, 47, 137, 0.42);
+      color: #FBCFE8;
+    }
+
+    .status-pill.is-live {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: #A7F3D0;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--pink);
+      box-shadow: 0 0 10px var(--pink);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .status-pill.is-live .live-dot {
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .select-tz {
+      appearance: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      border-radius: 8px;
+      padding: 0.42rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .select-tz:hover { border-color: var(--border-hover); color: var(--text); }
+
+    h1 {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.8vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      background: linear-gradient(95deg, #FFFFFF 15%, #FDE2F0 58%, #BAE6FD 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.85rem;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-lead strong { color: var(--text); font-weight: 600; }
+
+    /* Countdown Telemetry Grid */
+    .clock-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .clock-card {
+      position: relative;
+      background: rgba(6, 7, 11, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.3rem 0.9rem 1.15rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .clock-card::after {
+      content: "";
+      position: absolute;
+      inset: 0 18% auto 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    }
+
+    .clock-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .clock-unit {
+      display: block;
+      margin-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    /* Wait Progress Rail */
+    .rail-box {
+      background: rgba(6, 7, 11, 0.58);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .rail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .rail-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .rail-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .rail-tab {
+      padding: 0.3rem 0.65rem;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .rail-tab:hover { color: var(--text); border-color: var(--border-hover); }
+
+    .rail-tab.active {
+      background: rgba(236, 47, 137, 0.18);
+      border-color: rgba(236, 47, 137, 0.55);
+      color: var(--text);
+    }
+
+    .rail-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .rail-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--coral) 55%, var(--cyan) 100%);
+      box-shadow: 0 0 18px rgba(236, 47, 137, 0.45);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rail-foot {
+      margin-top: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .rail-pct { color: var(--text); font-weight: 700; }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Platform Matrix */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover { border-color: var(--border-hover); }
+
+    .plat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .plat-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .plat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .plat-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .plat-maker {
+      font-size: 0.76rem;
+      color: var(--dim);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+    }
+
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+    }
+
+    .badge-pink {
+      background: rgba(236, 47, 137, 0.15);
+      border-color: rgba(236, 47, 137, 0.45);
+      color: #F9A8D4;
+    }
+
+    .plat-desc {
+      margin: 0 0 1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.85rem 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-size: 0.8rem;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--muted);
+    }
+
+    .spec-list strong {
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* Historical PC Gap Bar */
+    .cadence-card {
+      margin-top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .cadence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.9rem;
+    }
+
+    .cadence-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+    }
+
+    .cadence-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .cadence-top span:last-child {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+    }
+
+    .mini-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+    }
+
+    .cadence-sub {
+      margin-top: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--dim);
+      font-family: var(--font-mono);
+    }
+
+    /* Official Media Cards */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .media-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .media-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-soft);
+      overflow: hidden;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      width: 100%;
+      text-align: left;
+    }
+
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.84) contrast(1.04);
+      transition: transform 0.35s ease, filter 0.25s ease;
+    }
+
+    .media-card:hover .media-thumb img {
+      transform: scale(1.03);
+      filter: brightness(0.95) contrast(1.06);
+    }
+
+    .play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: rgba(6, 7, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .media-thumb:hover .play-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--pink);
+      border-color: transparent;
+    }
+
+    .media-tag {
+      position: absolute;
+      left: 0.85rem;
+      top: 0.85rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(6, 7, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .media-body {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .media-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .media-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    .media-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .media-actions {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    /* Two-column Chronology & Readiness */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.28rem 0.68rem;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: var(--text);
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0.15rem 0 0.15rem 1.5rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 0.42rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--cyan);
+      border: 2px solid var(--surface);
+    }
+
+    .tl-item[data-cat="delay"]::before { background: var(--amber); }
+    .tl-item[data-cat="trailer"]::before { background: var(--pink); }
+    .tl-item[data-cat="launch"]::before { background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    .tl-gap {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.42rem;
+      border-radius: 5px;
+    }
+
+    .tl-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .tl-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Leonida Dossier */
+    .dossier-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .dossier-tab {
+      padding: 0.42rem 0.85rem;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dossier-tab:hover { color: var(--text); border-color: var(--border-hover); }
+
+    .dossier-tab.active {
+      background: linear-gradient(135deg, rgba(236, 47, 137, 0.2), rgba(34, 211, 238, 0.14));
+      border-color: rgba(236, 47, 137, 0.5);
+      color: var(--text);
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1rem;
+    }
+
+    .dossier-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+
+    .dossier-box h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+
+    .dossier-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .dossier-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .leads-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .lead-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.05rem;
+    }
+
+    .lead-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .lead-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Readiness Checklist */
+    .check-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .check-row:hover {
+      background: var(--surface-3);
+      border-color: var(--border-hover);
+    }
+
+    .check-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--pink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row.done span {
+      text-decoration: line-through;
+      color: var(--dim);
+    }
+
+    .check-foot {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .reset-link:hover { color: var(--text); text-decoration: underline; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 5, 9, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: min(920px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .modal-close {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .modal-frame-wrap {
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .modal-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 120;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 0.68rem 1rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--dim);
+      font-size: 0.8rem;
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .platform-grid { grid-template-columns: 1fr; }
+      .cadence-grid { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
+      .dossier-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 1.45rem 1.25rem; }
+      .clock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-grid { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/gta6/">
+        <span class="brand-mark" aria-hidden="true">VI</span>
+        <span>GTA VI TRACKER</span>
+        <span class="brand-sub">/ billyevans.uk</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#telemetry">Telemetry</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#trailers">Trailers</a>
+        <a href="#timeline">Chronology</a>
+        <a href="#leonida">Leonida</a>
+        <a href="#readiness">Readiness</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-ghost" id="shareBtn" type="button" title="Copy tracker link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share
+        </button>
+        <a class="btn-primary" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">
+          Rockstar VI
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 // HERO COMMAND CENTER -->
+    <section class="hero" id="telemetry" aria-label="Live release countdown">
+      <svg class="hero-horizon" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EC2F89" stop-opacity="0.55" />
+            <stop offset="55%" stop-color="#FF6B4A" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#06070B" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="gridFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <circle cx="960" cy="110" r="150" fill="url(#sunGlow)" />
+        <g stroke="url(#gridFade)" stroke-width="1">
+          <line x1="0" y1="290" x2="1200" y2="290" />
+          <line x1="0" y1="330" x2="1200" y2="330" />
+          <line x1="0" y1="378" x2="1200" y2="378" />
+          <line x1="200" y1="290" x2="40" y2="420" />
+          <line x1="400" y1="290" x2="310" y2="420" />
+          <line x1="600" y1="290" x2="600" y2="420" />
+          <line x1="800" y1="290" x2="890" y2="420" />
+          <line x1="1000" y1="290" x2="1160" y2="420" />
+        </g>
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-meta">
+          <span class="status-pill" id="statusPill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="statusText">CONFIRMED CONSOLE RELEASE</span>
+          </span>
+
+          <div class="hero-controls">
+            <select class="select-tz" id="tzSelect" aria-label="Display timezone">
+              <option value="local">TZ: Local Time</option>
+              <option value="UTC">TZ: UTC</option>
+              <option value="America/New_York">TZ: Miami (ET)</option>
+              <option value="Europe/London">TZ: London (GMT)</option>
+              <option value="Asia/Tokyo">TZ: Tokyo (JST)</option>
+            </select>
+            <button class="btn-ghost" id="icsBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Add to Calendar
+            </button>
+          </div>
+        </div>
+
+        <h1>Grand Theft Auto VI</h1>
+        <p class="hero-lead" id="heroLead">
+          Official PlayStation 5 &amp; Xbox Series X|S launch date: <strong>November 19, 2026</strong>.
+          Real-time countdown, wait progress telemetry, official delay log, and PC release watch.
+        </p>
+
+        <div class="clock-grid" aria-live="polite">
+          <div class="clock-card">
+            <span class="clock-val" id="cdDays">--</span>
+            <span class="clock-unit">Days</span>
+          </div>
+          <div class="clock-card">
+            <span class="clock-val" id="cdHours">--</span>
+            <span class="clock-unit">Hours</span>
+          </div>
+          <div class="clock-card">
+            <span class="clock-val" id="cdMins">--</span>
+            <span class="clock-unit">Minutes</span>
+          </div>
+          <div class="clock-card">
+            <span class="clock-val" id="cdSecs">--</span>
+            <span class="clock-unit">Seconds</span>
+          </div>
+        </div>
+
+        <div class="rail-box">
+          <div class="rail-top">
+            <span class="rail-title" id="railTitle">Wait Progress: Trailer 1 → Launch</span>
+            <div class="rail-tabs" role="tablist" aria-label="Progress baseline">
+              <button class="rail-tab active" data-start="2023-12-04T23:00:00Z" data-label="Trailer 1 (Dec 2023)" type="button">Trailer 1</button>
+              <button class="rail-tab" data-start="2025-05-06T13:30:00Z" data-label="Trailer 2 (May 2025)" type="button">Trailer 2</button>
+              <button class="rail-tab" data-start="2022-02-04T15:00:00Z" data-label="Confirmed (Feb 2022)" type="button">Confirmed</button>
+              <button class="rail-tab" data-start="2013-09-17T00:00:00Z" data-label="GTA V Launch (Sep 2013)" type="button">Since GTA V</button>
+            </div>
+          </div>
+          <div class="rail-track" aria-hidden="true">
+            <div class="rail-fill" id="railFill"></div>
+          </div>
+          <div class="rail-foot">
+            <span class="rail-pct" id="railPct">0.0000% complete</span>
+            <span id="targetFormatted">Launch: Nov 19, 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-strip" aria-label="Release metrics">
+      <div class="kpi">
+        <span class="kpi-label">Gap Since GTA V</span>
+        <span class="kpi-value" id="daysSinceV">--</span>
+        <span class="kpi-sub">Sep 17, 2013 → Today</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Total GTA V → VI Span</span>
+        <span class="kpi-value">4,811 days</span>
+        <span class="kpi-sub">13 years, 2 months, 2 days</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Official Delays</span>
+        <span class="kpi-value">2 Delays</span>
+        <span class="kpi-sub">Fall 2025 → May 26 → Nov 19</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">PC Edition Status</span>
+        <span class="kpi-value">Unannounced</span>
+        <span class="kpi-sub">Tracking Rockstar Newswire</span>
+      </div>
+    </section>
+
+    <!-- 02 // PLATFORM MATRIX -->
+    <section id="platforms">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">01 // Platforms &amp; Hardware</span>
+          <h2 class="sec-title">Release Matrix</h2>
+        </div>
+        <p class="sec-note">Console-first worldwide release with Rockstar's standard staggered PC rollout.</p>
+      </div>
+
+      <div class="platform-grid">
+        <article class="card">
+          <div class="plat-head">
+            <div class="plat-id">
+              <div class="plat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M15 9h2M15 12h2"/></svg>
+              </div>
+              <div>
+                <div class="plat-name">PlayStation 5</div>
+                <div class="plat-maker">PS5 &amp; PS5 Pro</div>
+              </div>
+            </div>
+            <span class="badge badge-ok" data-console-badge>Nov 19, 2026</span>
+          </div>
+          <p class="plat-desc">Day-one console launch. Trailer 2 was captured directly on standard PlayStation 5 hardware.</p>
+          <ul class="spec-list">
+            <li><span>Launch Window</span><strong>Nov 19, 2026</strong></li>
+            <li><span>PS5 Pro Support</span><strong>Expected</strong></li>
+            <li><span>Est. Storage</span><strong>180–250 GB SSD</strong></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="plat-head">
+            <div class="plat-id">
+              <div class="plat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M7.5 7.5c3 2.2 6 6.2 9 9M16.5 7.5c-3 2.2-6 6.2-9 9"/></svg>
+              </div>
+              <div>
+                <div class="plat-name">Xbox Series X|S</div>
+                <div class="plat-maker">Microsoft</div>
+              </div>
+            </div>
+            <span class="badge badge-ok" data-console-badge>Nov 19, 2026</span>
+          </div>
+          <p class="plat-desc">Simultaneous console release across both Series X and Series S on launch day.</p>
+          <ul class="spec-list">
+            <li><span>Launch Window</span><strong>Nov 19, 2026</strong></li>
+            <li><span>Smart Delivery</span><strong>Gen 9 Native</strong></li>
+            <li><span>Est. Storage</span><strong>180–250 GB SSD</strong></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="plat-head">
+            <div class="plat-id">
+              <div class="plat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div>
+                <div class="plat-name">PC (Windows)</div>
+                <div class="plat-maker">Rockstar Launcher / Steam</div>
+              </div>
+            </div>
+            <span class="badge badge-warn">TBA</span>
+          </div>
+          <p class="plat-desc">Not yet officially dated. Historically Rockstar ships PC editions 7–19 months after console launch.</p>
+          <ul class="spec-list">
+            <li><span>Official Status</span><strong>Unannounced</strong></li>
+            <li><span>Historical Median</span><strong>~12 Months</strong></li>
+            <li><span>Estimated Window</span><strong>Late 2027 (Est.)</strong></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="cadence-card">
+        <div class="sec-head" style="margin-bottom: 0;">
+          <div>
+            <span class="sec-kicker" style="margin-bottom: 0.1rem;">Historical Context</span>
+            <strong style="font-size: 0.96rem;">Rockstar Console → PC Port Wait Times</strong>
+          </div>
+          <span class="badge badge-pink">Reference Only</span>
+        </div>
+        <div class="cadence-grid">
+          <div class="cadence-item">
+            <div class="cadence-top"><span>Grand Theft Auto IV</span><span>7 months</span></div>
+            <div class="mini-track"><div class="mini-fill" style="width: 37%;"></div></div>
+            <div class="cadence-sub">Apr 2008 → Dec 2008 (217 days)</div>
+          </div>
+          <div class="cadence-item">
+            <div class="cadence-top"><span>Red Dead Redemption 2</span><span>12 months</span></div>
+            <div class="mini-track"><div class="mini-fill" style="width: 63%;"></div></div>
+            <div class="cadence-sub">Oct 2018 → Nov 2019 (375 days)</div>
+          </div>
+          <div class="cadence-item">
+            <div class="cadence-top"><span>Grand Theft Auto V</span><span>19 months</span></div>
+            <div class="mini-track"><div class="mini-fill" style="width: 100%;"></div></div>
+            <div class="cadence-sub">Sep 2013 → Apr 2015 (574 days)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // OFFICIAL TRAILERS -->
+    <section id="trailers">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">02 // Official Media</span>
+          <h2 class="sec-title">Trailers &amp; Reveals</h2>
+        </div>
+        <p class="sec-note">Click to watch in-page (YouTube embeds load on demand for instant page speed).</p>
+      </div>
+
+      <div class="media-grid">
+        <article class="media-card">
+          <button class="media-thumb" data-yt="QdBZY2fkU-0" data-title="Grand Theft Auto VI — Trailer 1" type="button" aria-label="Play GTA VI Trailer 1">
+            <img src="https://i.ytimg.com/vi/QdBZY2fkU-0/maxresdefault.jpg" alt="Grand Theft Auto VI Trailer 1 thumbnail" loading="lazy" />
+            <span class="media-tag">TRAILER 1 · 1:30</span>
+            <span class="play-btn" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+          </button>
+          <div class="media-body">
+            <h3 class="media-title">Official Trailer 1</h3>
+            <div class="media-meta">Dec 4, 2023 · Soundtrack: Tom Petty — "Love Is a Long Road"</div>
+            <p class="media-desc">First reveal of Vice City, Leonida, Lucia, and Jason. Broke the YouTube 24-hour view record for a non-music video.</p>
+            <div class="media-actions">
+              <button class="btn-ghost" data-yt="QdBZY2fkU-0" data-title="Grand Theft Auto VI — Trailer 1" type="button">Watch Inline</button>
+              <a class="btn-ghost" href="https://www.youtube.com/watch?v=QdBZY2fkU-0" target="_blank" rel="noopener">Open YouTube</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <button class="media-thumb" data-yt="VQRLujxTm3c" data-title="Grand Theft Auto VI — Trailer 2" type="button" aria-label="Play GTA VI Trailer 2">
+            <img src="https://i.ytimg.com/vi/VQRLujxTm3c/maxresdefault.jpg" alt="Grand Theft Auto VI Trailer 2 thumbnail" loading="lazy" />
+            <span class="media-tag">TRAILER 2 · 2:46</span>
+            <span class="play-btn" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+          </button>
+          <div class="media-body">
+            <h3 class="media-title">Official Trailer 2</h3>
+            <div class="media-meta">May 6, 2025 · Soundtrack: The Pointer Sisters — "Hot Together"</div>
+            <p class="media-desc">Captured on PS5. Expanded look at Jason Duval, Lucia Caminos, supporting cast, and six distinct regions of Leonida.</p>
+            <div class="media-actions">
+              <button class="btn-ghost" data-yt="VQRLujxTm3c" data-title="Grand Theft Auto VI — Trailer 2" type="button">Watch Inline</button>
+              <a class="btn-ghost" href="https://www.youtube.com/watch?v=VQRLujxTm3c" target="_blank" rel="noopener">Open YouTube</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 // CHRONOLOGY & READINESS -->
+    <section class="split-grid" id="timeline">
+      <div class="card">
+        <div class="sec-head" style="margin-bottom: 1.15rem;">
+          <div>
+            <span class="sec-kicker">03 // Release Chronology</span>
+            <h2 class="sec-title">Milestones &amp; Delays</h2>
+          </div>
+          <div class="filter-row" role="tablist" aria-label="Filter timeline">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="trailer" type="button">Trailers</button>
+            <button class="filter-btn" data-filter="delay" type="button">Delays</button>
+            <button class="filter-btn" data-filter="milestone" type="button">Milestones</button>
+          </div>
+        </div>
+
+        <ul class="timeline" id="timelineList">
+          <li class="tl-item" data-cat="milestone">
+            <div class="tl-head">
+              <span class="tl-date">Feb 4, 2022</span>
+              <span class="tl-gap">Start</span>
+            </div>
+            <div class="tl-title">Active Development Confirmed</div>
+            <div class="tl-desc">Rockstar Games officially confirms the next Grand Theft Auto entry is well underway.</div>
+          </li>
+          <li class="tl-item" data-cat="trailer">
+            <div class="tl-head">
+              <span class="tl-date">Dec 4, 2023</span>
+              <span class="tl-gap">+668 days</span>
+            </div>
+            <div class="tl-title">Official Trailer 1 Released</div>
+            <div class="tl-desc">Debuts early after a social media leak; announces a 2025 console release window.</div>
+          </li>
+          <li class="tl-item" data-cat="milestone">
+            <div class="tl-head">
+              <span class="tl-date">May 16, 2024</span>
+              <span class="tl-gap">+164 days</span>
+            </div>
+            <div class="tl-title">Fall 2025 Window Narrowed</div>
+            <div class="tl-desc">Take-Two Interactive narrows launch guidance to Fall 2025 during quarterly earnings.</div>
+          </li>
+          <li class="tl-item" data-cat="delay">
+            <div class="tl-head">
+              <span class="tl-date">May 2, 2025</span>
+              <span class="tl-gap">+351 days</span>
+            </div>
+            <div class="tl-title">Delay #1 → May 26, 2026</div>
+            <div class="tl-desc">Rockstar shifts out of 2025 and sets the game's first exact calendar date.</div>
+          </li>
+          <li class="tl-item" data-cat="trailer">
+            <div class="tl-head">
+              <span class="tl-date">May 6, 2025</span>
+              <span class="tl-gap">+4 days</span>
+            </div>
+            <div class="tl-title">Trailer 2 &amp; Leonida Site Overhaul</div>
+            <div class="tl-desc">Drops 70 screenshots, full character bios, and six Leonida location dossiers.</div>
+          </li>
+          <li class="tl-item" data-cat="delay">
+            <div class="tl-head">
+              <span class="tl-date">Nov 6, 2025</span>
+              <span class="tl-gap">+184 days</span>
+            </div>
+            <div class="tl-title">Delay #2 → November 19, 2026</div>
+            <div class="tl-desc">Rockstar announces an additional six-month polish window for PS5 and Xbox Series X|S.</div>
+          </li>
+          <li class="tl-item" data-cat="launch">
+            <div class="tl-head">
+              <span class="tl-date">Nov 19, 2026</span>
+              <span class="tl-gap">+378 days</span>
+            </div>
+            <div class="tl-title">Worldwide Console Launch</div>
+            <div class="tl-desc">PlayStation 5 and Xbox Series X|S release date.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" id="readiness">
+        <div class="sec-head" style="margin-bottom: 0.75rem;">
+          <div>
+            <span class="sec-kicker">04 // Launch Readiness</span>
+            <h2 class="sec-title">Personal Checklist</h2>
+          </div>
+          <span class="badge badge-pink" id="checkBadge">0 / 7</span>
+        </div>
+
+        <div class="check-progress">
+          <div class="rail-track" style="flex: 1; height: 7px;">
+            <div class="rail-fill" id="checkFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="check-list" id="checklist">
+          <label class="check-row"><input type="checkbox" data-id="console" /><span>PS5 / PS5 Pro or Xbox Series X|S ready</span></label>
+          <label class="check-row"><input type="checkbox" data-id="ssd" /><span>250 GB+ NVMe / SSD space cleared</span></label>
+          <label class="check-row"><input type="checkbox" data-id="display" /><span>4K HDR TV / monitor calibrated</span></label>
+          <label class="check-row"><input type="checkbox" data-id="preorder" /><span>Edition chosen &amp; pre-load ready</span></label>
+          <label class="check-row"><input type="checkbox" data-id="pto" /><span>Launch day / weekend booked off</span></label>
+          <label class="check-row"><input type="checkbox" data-id="trailers" /><span>Watched Trailer 1 &amp; Trailer 2</span></label>
+          <label class="check-row"><input type="checkbox" data-id="pc" /><span>Also tracking the PC release</span></label>
+        </div>
+
+        <div class="check-foot">
+          <span>Saved locally in your browser</span>
+          <button class="reset-link" id="resetChecks" type="button">Reset all</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // LEONIDA DOSSIER -->
+    <section class="card" id="leonida">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">05 // World &amp; Characters</span>
+          <h2 class="sec-title">State of Leonida Dossier</h2>
+        </div>
+        <p class="sec-note">Official confirmed locations &amp; leads from Rockstar Games.</p>
+      </div>
+
+      <div class="dossier-tabs" role="tablist" aria-label="Leonida locations">
+        <button class="dossier-tab active" data-loc="vice" type="button">Vice City</button>
+        <button class="dossier-tab" data-loc="keys" type="button">Leonida Keys</button>
+        <button class="dossier-tab" data-loc="grass" type="button">Grassrivers</button>
+        <button class="dossier-tab" data-loc="gellhorn" type="button">Port Gellhorn</button>
+        <button class="dossier-tab" data-loc="ambrosia" type="button">Ambrosia</button>
+        <button class="dossier-tab" data-loc="kalaga" type="button">Mount Kalaga</button>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="dossier-box">
+          <span class="dossier-sub" id="locTag">METROPOLIS · SUN-DRENCHED NEON</span>
+          <h3 id="locName">Vice City</h3>
+          <p id="locDesc">The glamour, hustle, and greed of modern America captured in one sprawling coastal metropolis — from pastel Art Deco strips and Ocean Beach to Little Cuba, Vice Dale, and the cruise-ship port.</p>
+        </div>
+
+        <div class="leads-stack">
+          <div class="lead-card">
+            <div class="lead-name">Jason Duval</div>
+            <p>Former military drifter trying to build an easy life in the Keys, running jobs for local smugglers before meeting Lucia changes everything.</p>
+          </div>
+          <div class="lead-card">
+            <div class="lead-name">Lucia Caminos</div>
+            <p>Fresh out of Leonida Penitentiary and determined to fight for the good life her family dreamed of — smart, relentless, and all-in with Jason.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>GTA VI Tracker</strong> · billyevans.uk/gta6</span>
+    <span>Independent fan telemetry · Not affiliated with Rockstar Games or Take-Two · <a href="/">billyevans.uk</a></span>
+  </footer>
+
+  <!-- Video Modal -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title" id="modalTitle">Official Trailer</span>
+        <button class="modal-close" id="modalClose" type="button">Close (Esc)</button>
+      </div>
+      <div class="modal-frame-wrap" id="modalFrameWrap"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const LAUNCH_UTC = Date.parse("2026-11-19T00:00:00Z");
+      const GTAV_UTC = Date.parse("2013-09-17T00:00:00Z");
+      const STORAGE_KEY = "billyevans_gtavi_readiness_v2";
+
+      let baselineStart = Date.parse("2023-12-04T23:00:00Z");
+      let baselineLabel = "Trailer 1 (Dec 2023)";
+      let selectedTz = "local";
+
+      const elDays = document.getElementById("cdDays");
+      const elHours = document.getElementById("cdHours");
+      const elMins = document.getElementById("cdMins");
+      const elSecs = document.getElementById("cdSecs");
+      const elPill = document.getElementById("statusPill");
+      const elStatus = document.getElementById("statusText");
+      const elHeroLead = document.getElementById("heroLead");
+      const elRailFill = document.getElementById("railFill");
+      const elRailPct = document.getElementById("railPct");
+      const elRailTitle = document.getElementById("railTitle");
+      const elTargetFmt = document.getElementById("targetFormatted");
+      const elDaysSinceV = document.getElementById("daysSinceV");
+      const elTzSelect = document.getElementById("tzSelect");
+      const elToast = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          elToast.classList.remove("show");
+        }, 2600);
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatTarget() {
+        const d = new Date(LAUNCH_UTC);
+        const opts = { dateStyle: "medium", timeStyle: "short" };
+        if (selectedTz !== "local") opts.timeZone = selectedTz;
+        try {
+          elTargetFmt.textContent = "Target: " + d.toLocaleString(undefined, opts) + (selectedTz === "local" ? " (Local)" : " (" + selectedTz.replace("_", " ") + ")");
+        } catch (_) {
+          elTargetFmt.textContent = "Target: Nov 19, 2026 · 00:00 UTC";
+        }
+      }
+
+      function tick() {
+        const now = Date.now();
+        const diff = LAUNCH_UTC - now;
+        const launched = diff <= 0;
+        const abs = Math.abs(diff);
+
+        const days = Math.floor(abs / 86400000);
+        const hours = Math.floor((abs % 86400000) / 3600000);
+        const mins = Math.floor((abs % 3600000) / 60000);
+        const secs = Math.floor((abs % 60000) / 1000);
+
+        elDays.textContent = days.toLocaleString();
+        elHours.textContent = pad(hours);
+        elMins.textContent = pad(mins);
+        elSecs.textContent = pad(secs);
+
+        if (launched) {
+          elPill.classList.add("is-live");
+          elStatus.textContent = "CONSOLE EDITION LIVE · TIME SINCE LAUNCH";
+          elHeroLead.innerHTML = "<strong>Grand Theft Auto VI</strong> launched on PlayStation 5 &amp; Xbox Series X|S on <strong>November 19, 2026</strong>. Tracking time since launch while watching for the official PC release date.";
+          document.querySelectorAll("[data-console-badge]").forEach(function (b) {
+            b.textContent = "Out Now";
+          });
+        } else {
+          elPill.classList.remove("is-live");
+          elStatus.textContent = "CONFIRMED CONSOLE RELEASE";
+        }
+
+        const span = LAUNCH_UTC - baselineStart;
+        const elapsed = Math.max(0, Math.min(span, now - baselineStart));
+        const pct = span > 0 ? (elapsed / span) * 100 : 100;
+        elRailFill.style.width = pct.toFixed(2) + "%";
+        elRailPct.textContent = launched ? "100.0000% · Launched" : pct.toFixed(4) + "% elapsed";
+        elRailTitle.textContent = "Wait Progress: " + baselineLabel + " → Launch";
+
+        const daysV = Math.floor((now - GTAV_UTC) / 86400000);
+        elDaysSinceV.textContent = daysV.toLocaleString() + " days";
+      }
+
+      // Baseline tabs
+      document.querySelectorAll(".rail-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".rail-tab").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          baselineStart = Date.parse(btn.dataset.start);
+          baselineLabel = btn.dataset.label;
+          tick();
+        });
+      });
+
+      // Timezone selector
+      elTzSelect.addEventListener("change", function () {
+        selectedTz = elTzSelect.value;
+        formatTarget();
+      });
+
+      // Share button
+      document.getElementById("shareBtn").addEventListener("click", function () {
+        const url = "https://billyevans.uk/gta6/";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            showToast("Copied https://billyevans.uk/gta6/");
+          }).catch(function () {
+            showToast("Link: " + url);
+          });
+        } else {
+          showToast("Link: " + url);
+        }
+      });
+
+      // Calendar (.ics) export
+      document.getElementById("icsBtn").addEventListener("click", function () {
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//billyevans.uk//GTA VI Tracker//EN",
+          "BEGIN:VEVENT",
+          "UID:gta6-launch-20261119@billyevans.uk",
+          "DTSTAMP:20251106T000000Z",
+          "DTSTART;VALUE=DATE:20261119",
+          "DTEND;VALUE=DATE:20261120",
+          "SUMMARY:Grand Theft Auto VI — Console Launch (PS5 & Xbox Series X|S)",
+          "DESCRIPTION:Official console release date for Grand Theft Auto VI. Track live at https://billyevans.uk/gta6/",
+          "URL:https://billyevans.uk/gta6/",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "gta-vi-launch.ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        showToast("Downloaded gta-vi-launch.ics");
+      });
+
+      // Timeline filter
+      const tlItems = Array.from(document.querySelectorAll("#timelineList .tl-item"));
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          tlItems.forEach(function (item) {
+            const cat = item.dataset.cat;
+            const visible = f === "all" || cat === f || (f === "milestone" && cat === "launch");
+            item.style.display = visible ? "" : "none";
+          });
+        });
+      });
+
+      // Leonida Dossier
+      const LOCATIONS = {
+        vice: {
+          tag: "METROPOLIS · SUN-DRENCHED NEON",
+          name: "Vice City",
+          desc: "The glamour, hustle, and greed of modern America captured in one sprawling coastal metropolis — from pastel Art Deco strips and Ocean Beach to Little Cuba, Vice Dale, and the cruise-ship port."
+        },
+        keys: {
+          tag: "ARCHIPELAGO · TROPICAL WATERS",
+          name: "Leonida Keys",
+          desc: "A laid-back chain of tropical islands with crystal-clear shallows, reef dives, and waterfront bars — deceptively calm on the surface, surrounded by some of the most treacherous waters in America."
+        },
+        grass: {
+          tag: "WETLANDS · UNTAMED FRONTIER",
+          name: "Grassrivers",
+          desc: "A primeval wetland expanse of airboats, mangroves, gators, and far stranger secrets lurking beneath the waterline."
+        },
+        gellhorn: {
+          tag: "COASTAL RUST · FORGOTTEN RESORT",
+          name: "Port Gellhorn",
+          desc: "Once-booming vacation coast turned gritty backwater of pawn shops, strip malls, cheap motels, and a thriving underground economy."
+        },
+        ambrosia: {
+          tag: "INDUSTRIAL HEARTLAND · BLUE COLLAR",
+          name: "Ambrosia",
+          desc: "The industrial core of Leonida, anchored by the Allied Sugar refinery and ruled from the shadows by a ruthless local biker gang."
+        },
+        kalaga: {
+          tag: "NORTHERN BORDER · WILDERNESS",
+          name: "Mount Kalaga National Park",
+          desc: "Dense backcountry trails, whitewater rivers, hunting grounds, and off-grid mystics along the rugged northern edge of the state."
+        }
+      };
+
+      const elLocTag = document.getElementById("locTag");
+      const elLocName = document.getElementById("locName");
+      const elLocDesc = document.getElementById("locDesc");
+
+      document.querySelectorAll(".dossier-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".dossier-tab").forEach(function (t) { t.classList.remove("active"); });
+          tab.classList.add("active");
+          const data = LOCATIONS[tab.dataset.loc];
+          if (data) {
+            elLocTag.textContent = data.tag;
+            elLocName.textContent = data.name;
+            elLocDesc.textContent = data.desc;
+          }
+        });
+      });
+
+      // Checklist with localStorage
+      const inputs = Array.from(document.querySelectorAll("#checklist input[type='checkbox']"));
+      const elCheckBadge = document.getElementById("checkBadge");
+      const elCheckFill = document.getElementById("checkFill");
+
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+        catch (_) { return {}; }
+      }
+
+      function saveState(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch (_) {}
+      }
+
+      function syncChecklist() {
+        let done = 0;
+        const state = {};
+        inputs.forEach(function (inp) {
+          state[inp.dataset.id] = inp.checked;
+          inp.closest(".check-row").classList.toggle("done", inp.checked);
+          if (inp.checked) done++;
+        });
+        elCheckBadge.textContent = done + " / " + inputs.length;
+        elCheckFill.style.width = ((done / inputs.length) * 100).toFixed(1) + "%";
+        saveState(state);
+      }
+
+      const saved = loadState();
+      inputs.forEach(function (inp) {
+        inp.checked = Boolean(saved[inp.dataset.id]);
+        inp.addEventListener("change", syncChecklist);
+      });
+      syncChecklist();
+
+      document.getElementById("resetChecks").addEventListener("click", function () {
+        inputs.forEach(function (inp) { inp.checked = false; });
+        syncChecklist();
+        showToast("Checklist cleared");
+      });
+
+      // YouTube Modal (on-demand embed)
+      const modal = document.getElementById("videoModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalWrap = document.getElementById("modalFrameWrap");
+
+      function openVideo(id, title) {
+        modalTitle.textContent = title || "Official Trailer";
+        modalWrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0" title="' + (title || "Trailer") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        modal.classList.add("open");
+      }
+
+      function closeVideo() {
+        modal.classList.remove("open");
+        modalWrap.innerHTML = "";
+      }
+
+      document.querySelectorAll("[data-yt]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          openVideo(el.dataset.yt, el.dataset.title);
+        });
+      });
+
+      document.getElementById("modalClose").addEventListener("click", closeVideo);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeVideo();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeVideo();
+      });
+
+      formatTarget();
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
