@@ -228,6 +228,125 @@
       color: #FEE2E2;
     }
 
+    .btn-cloud {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .btn-cloud.synced {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #6EE7B7;
+    }
+
+    .btn-cloud.syncing {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #FCD34D;
+    }
+
+    /* Recap Quick Import */
+    .recap-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .recap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .recap-body {
+      margin-top: 0.9rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .recap-box.open .recap-body { display: flex; }
+
+    .recap-input {
+      width: 100%;
+      min-height: 88px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      color: var(--text);
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .recap-input:focus { border-color: var(--cyan); outline: none; }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      max-height: 135px;
+      overflow-y: auto;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-soft);
+    }
+
+    .chip.ok {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #6EE7B7;
+    }
+
+    .chip.miss {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #FCD34D;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.52rem 0.75rem;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .text-input:focus { border-color: var(--cyan); outline: none; }
+
+    @media (max-width: 720px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
+
     /* Main Container */
     main {
       max-width: var(--max-w);
@@ -1060,6 +1179,10 @@
       </nav>
 
       <div class="top-actions">
+        <button class="btn btn-cloud" id="cloudPillBtn" type="button" title="Cloud sync status — click to configure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <span id="cloudPillText">Local</span>
+        </button>
         <button class="btn btn-shield on" id="spoilerBtn" type="button" title="Blur uncompleted mission names to prevent spoilers">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span id="spoilerLabel">Spoilers: Hidden</span>
@@ -1197,6 +1320,30 @@
         </div>
       </div>
 
+      <div class="recap-box" id="recapBox">
+        <div class="recap-head">
+          <div>
+            <strong style="font-size:0.92rem;">Quick Import from In-Game Story Recap</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">Paste or voice-dictate mission names off your TV — fuzzy matching handles typos &amp; punctuation automatically.</div>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button class="btn" id="toggleRecapBtn" type="button">Paste / Dictate Missions</button>
+          </div>
+        </div>
+        <div class="recap-body">
+          <textarea class="recap-input" id="recapInput" placeholder="Paste or dictate comma/newline separated missions, e.g.: Fresh Evidence, Power Play, Headliners, Close Surveillance..."></textarea>
+          <div class="chip-wrap" id="recapPreview"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.55rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <button class="btn btn-pink" id="applyRecapAddBtn" type="button">Check Matched Missions</button>
+              <button class="btn" id="applyRecapReplaceBtn" type="button">Replace All with Matched</button>
+              <button class="btn" id="dictateBtn" type="button" style="display:none;">Voice Dictate</button>
+            </div>
+            <span id="recapSummary" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--muted);"></span>
+          </div>
+        </div>
+      </div>
+
       <div id="chaptersContainer" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
     </section>
 
@@ -1222,8 +1369,39 @@
       <div class="card">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title">Save Backup &amp; Device Transfer</h2>
-            <p class="sec-sub">Your progress auto-saves in your browser's local storage. Export or paste JSON below to sync between phone &amp; desktop.</p>
+            <h2 class="sec-title">Auto Cloud Sync (Phone ↔ Desktop)</h2>
+            <p class="sec-sub">Sync automatically across all devices using a private GitHub Secret Gist. Your token stays strictly in your browser's local storage.</p>
+          </div>
+          <span class="badge" id="cloudStatusBadge">Not Connected</span>
+        </div>
+
+        <div class="field-grid">
+          <label class="field-label">
+            GitHub Personal Access Token (gist scope)
+            <input class="text-input" id="ghTokenInput" type="password" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+          </label>
+          <label class="field-label">
+            Private Gist ID (auto-filled when you create one)
+            <input class="text-input" id="ghGistInput" type="text" placeholder="Leave blank to create a new private Gist" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-pink" id="cloudConnectBtn" type="button">Connect &amp; Push to Cloud</button>
+          <button class="btn" id="cloudPullBtn" type="button">Pull Latest from Cloud</button>
+          <button class="btn" id="copyTransferLinkBtn" type="button">Copy Instant Transfer Link (No Token)</button>
+          <button class="btn btn-danger" id="cloudDisconnectBtn" type="button">Disconnect Cloud</button>
+        </div>
+        <p style="margin:0.85rem 0 0;font-size:0.78rem;color:var(--dim);">
+          Need a token? Create a <a href="https://github.com/settings/tokens/new?description=GTA%20VI%20Tracker%20Sync&scopes=gist" target="_blank" rel="noopener">GitHub Gist-only token</a> (1 click), paste it above, and hit <strong>Connect &amp; Push</strong>. Every future tick auto-syncs within 1.5s.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Manual JSON Backup</h2>
+            <p class="sec-sub">Export, download, or import your raw progress state at any time.</p>
           </div>
         </div>
         <textarea class="save-box" id="saveJsonBox" spellcheck="false" aria-label="Save data JSON"></textarea>
@@ -1530,9 +1708,112 @@
       let compFilter = "all";
       let compSearch = "";
 
-      function saveState() {
+      const CLOUD_KEY = "billyevans_gta6_cloud_v1";
+      let cloudCfg = (function () {
+        try { return JSON.parse(localStorage.getItem(CLOUD_KEY) || '{"token":"","gistId":""}'); }
+        catch (_) { return { token: "", gistId: "" }; }
+      })();
+      let cloudPushTimer = null;
+
+      function saveCloudCfg() {
+        try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudCfg)); }
+        catch (_) {}
+      }
+
+      function setCloudBadge(mode, text) {
+        const pill = document.getElementById("cloudPillBtn");
+        const pillText = document.getElementById("cloudPillText");
+        const badge = document.getElementById("cloudStatusBadge");
+        pill.classList.remove("synced", "syncing");
+        badge.classList.remove("badge-ok", "badge-warn");
+        if (mode === "synced") {
+          pill.classList.add("synced");
+          badge.classList.add("badge-ok");
+        } else if (mode === "syncing") {
+          pill.classList.add("syncing");
+          badge.classList.add("badge-warn");
+        }
+        pillText.textContent = text;
+        badge.textContent = text;
+      }
+
+      async function pushToCloud(silent) {
+        if (!cloudCfg.token) return;
+        setCloudBadge("syncing", "Syncing…");
+        const payload = JSON.stringify({
+          updatedAt: new Date().toISOString(),
+          missions: state.missions,
+          comp: state.comp
+        }, null, 2);
+        try {
+          const isUpdate = Boolean(cloudCfg.gistId);
+          const url = isUpdate ? "https://api.github.com/gists/" + encodeURIComponent(cloudCfg.gistId) : "https://api.github.com/gists";
+          const res = await fetch(url, {
+            method: isUpdate ? "PATCH" : "POST",
+            headers: {
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer " + cloudCfg.token,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              description: "GTA VI Progress Tracker Sync (billyevans.uk/gta6)",
+              public: false,
+              files: { "gta6-progress.json": { content: payload } }
+            })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (data.id && data.id !== cloudCfg.gistId) {
+            cloudCfg.gistId = data.id;
+            saveCloudCfg();
+            document.getElementById("ghGistInput").value = cloudCfg.gistId;
+          }
+          setCloudBadge("synced", "Cloud Synced");
+          if (!silent) showToast("Synced to private GitHub Gist");
+        } catch (err) {
+          setCloudBadge("error", "Sync Failed");
+          if (!silent) showToast("Cloud sync failed (" + err.message + ")");
+        }
+      }
+
+      async function pullFromCloud(silent) {
+        if (!cloudCfg.token || !cloudCfg.gistId) {
+          if (!silent) showToast("Enter both Token and Gist ID first");
+          return;
+        }
+        setCloudBadge("syncing", "Pulling…");
+        try {
+          const res = await fetch("https://api.github.com/gists/" + encodeURIComponent(cloudCfg.gistId), {
+            headers: {
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer " + cloudCfg.token
+            }
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const file = data.files && data.files["gta6-progress.json"];
+          if (!file || !file.content) throw new Error("Missing save file");
+          const parsed = JSON.parse(file.content);
+          if (parsed.missions) state.missions = parsed.missions;
+          if (parsed.comp) state.comp = Object.assign({}, state.comp, parsed.comp);
+          saveState(true);
+          renderAll();
+          setCloudBadge("synced", "Cloud Synced");
+          if (!silent) showToast("Pulled latest cloud save");
+        } catch (err) {
+          setCloudBadge("error", "Pull Failed");
+          if (!silent) showToast("Cloud pull failed (" + err.message + ")");
+        }
+      }
+
+      function saveState(skipCloud) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
         catch (_) {}
+        if (!skipCloud && cloudCfg.token && cloudCfg.gistId) {
+          setCloudBadge("syncing", "Syncing…");
+          clearTimeout(cloudPushTimer);
+          cloudPushTimer = setTimeout(function () { pushToCloud(true); }, 1400);
+        }
       }
 
       const toastEl = document.getElementById("toast");
@@ -2052,7 +2333,234 @@
         showToast("Reset to Billy's 76/98 checkpoint");
       });
 
+      // Cloud Sync UI
+      document.getElementById("cloudPillBtn").addEventListener("click", function () { setView("save"); });
+      document.getElementById("ghTokenInput").value = cloudCfg.token || "";
+      document.getElementById("ghGistInput").value = cloudCfg.gistId || "";
+
+      document.getElementById("cloudConnectBtn").addEventListener("click", function () {
+        cloudCfg.token = document.getElementById("ghTokenInput").value.trim();
+        cloudCfg.gistId = document.getElementById("ghGistInput").value.trim();
+        if (!cloudCfg.token) { showToast("Paste a GitHub Gist token first"); return; }
+        saveCloudCfg();
+        pushToCloud(false);
+      });
+
+      document.getElementById("cloudPullBtn").addEventListener("click", function () {
+        cloudCfg.token = document.getElementById("ghTokenInput").value.trim();
+        cloudCfg.gistId = document.getElementById("ghGistInput").value.trim();
+        saveCloudCfg();
+        pullFromCloud(false);
+      });
+
+      document.getElementById("cloudDisconnectBtn").addEventListener("click", function () {
+        cloudCfg = { token: "", gistId: "" };
+        saveCloudCfg();
+        document.getElementById("ghTokenInput").value = "";
+        document.getElementById("ghGistInput").value = "";
+        setCloudBadge("local", "Local");
+        showToast("Cloud sync disconnected");
+      });
+
+      // Instant Transfer Link (#save=...)
+      document.getElementById("copyTransferLinkBtn").addEventListener("click", function () {
+        try {
+          const compact = {
+            m: Object.keys(state.missions).filter(function (k) { return state.missions[k]; }),
+            c: {}
+          };
+          Object.keys(state.comp).forEach(function (k) {
+            if (state.comp[k] > 0) compact.c[k] = state.comp[k];
+          });
+          const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+          const url = "https://billyevans.uk/gta6/#save=" + encoded;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              showToast("Copied instant transfer link!");
+            });
+          } else {
+            showToast("Link ready in address bar");
+            location.hash = "save=" + encoded;
+          }
+        } catch (_) {
+          showToast("Could not build transfer link");
+        }
+      });
+
+      // Check incoming #save= hash on load
+      (function checkHashImport() {
+        if (location.hash && location.hash.indexOf("#save=") === 0) {
+          try {
+            const raw = decodeURIComponent(escape(atob(location.hash.slice(6))));
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.m)) {
+              const nextMissions = {};
+              parsed.m.forEach(function (id) { nextMissions[id] = true; });
+              state.missions = nextMissions;
+              if (parsed.c && typeof parsed.c === "object") {
+                state.comp = Object.assign({}, createDefaultState().comp, parsed.c);
+              }
+              saveState();
+              history.replaceState(null, "", location.pathname);
+              showToast("Imported save from transfer link!");
+            }
+          } catch (_) {}
+        }
+      })();
+
+      // Smart Recap Paste / Fuzzy Matcher + Voice Dictation
+      function normText(s) {
+        return String(s || "")
+          .toLowerCase()
+          .replace(/['’`]/g, "")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = new Array(n + 1);
+        for (let j = 0; j <= n; j++) dp[j] = j;
+        for (let i = 1; i <= m; i++) {
+          let prev = dp[0];
+          dp[0] = i;
+          for (let j = 1; j <= n; j++) {
+            const tmp = dp[j];
+            dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]);
+            prev = tmp;
+          }
+        }
+        return dp[n];
+      }
+
+      const MISSION_INDEX = ALL_MISSIONS.map(function (m) {
+        const n = normText(m.name);
+        return { m: m, norm: n, compact: n.replace(/\s+/g, "") };
+      });
+
+      function matchRecapTokens(rawText) {
+        const parts = String(rawText || "").split(/[,\n;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+        const matchedMap = new Map();
+        const unmatched = [];
+
+        parts.forEach(function (part) {
+          const np = normText(part);
+          if (!np) return;
+          const cp = np.replace(/\s+/g, "");
+          let best = null;
+          let bestScore = Infinity;
+
+          for (let i = 0; i < MISSION_INDEX.length; i++) {
+            const item = MISSION_INDEX[i];
+            if (item.norm === np || item.compact === cp) {
+              best = item.m;
+              bestScore = 0;
+              break;
+            }
+            const d = levenshtein(cp, item.compact);
+            const maxLen = Math.max(cp.length, item.compact.length);
+            const ratio = d / maxLen;
+            if (ratio < 0.34 && d < bestScore) {
+              best = item.m;
+              bestScore = d;
+            }
+          }
+
+          if (best) matchedMap.set(best.id, best);
+          else unmatched.push(part);
+        });
+
+        return { matched: Array.from(matchedMap.values()), unmatched: unmatched };
+      }
+
+      const recapBox = document.getElementById("recapBox");
+      const recapInput = document.getElementById("recapInput");
+      const recapPreview = document.getElementById("recapPreview");
+      const recapSummary = document.getElementById("recapSummary");
+      let lastMatchResult = { matched: [], unmatched: [] };
+
+      document.getElementById("toggleRecapBtn").addEventListener("click", function () {
+        recapBox.classList.toggle("open");
+        if (recapBox.classList.contains("open")) recapInput.focus();
+      });
+
+      function updateRecapPreview() {
+        lastMatchResult = matchRecapTokens(recapInput.value);
+        recapPreview.innerHTML = "";
+        lastMatchResult.matched.forEach(function (m) {
+          const c = document.createElement("span");
+          c.className = "chip ok";
+          c.textContent = "✓ " + m.name;
+          recapPreview.appendChild(c);
+        });
+        lastMatchResult.unmatched.forEach(function (u) {
+          const c = document.createElement("span");
+          c.className = "chip miss";
+          c.textContent = "? " + u;
+          recapPreview.appendChild(c);
+        });
+        recapSummary.textContent = lastMatchResult.matched.length + " matched" + (lastMatchResult.unmatched.length ? " · " + lastMatchResult.unmatched.length + " unmatched" : "");
+      }
+
+      recapInput.addEventListener("input", updateRecapPreview);
+
+      document.getElementById("applyRecapAddBtn").addEventListener("click", function () {
+        if (!lastMatchResult.matched.length) { showToast("No missions matched yet"); return; }
+        lastMatchResult.matched.forEach(function (m) { state.missions[m.id] = true; });
+        saveState();
+        renderAll();
+        showToast("Checked off " + lastMatchResult.matched.length + " mission(s)!");
+      });
+
+      document.getElementById("applyRecapReplaceBtn").addEventListener("click", function () {
+        if (!lastMatchResult.matched.length) { showToast("No missions matched yet"); return; }
+        const next = {};
+        lastMatchResult.matched.forEach(function (m) { next[m.id] = true; });
+        state.missions = next;
+        saveState();
+        renderAll();
+        showToast("Synced exact list (" + lastMatchResult.matched.length + " missions)");
+      });
+
+      // Voice dictation (when supported by browser)
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const dictateBtn = document.getElementById("dictateBtn");
+      if (SpeechRec) {
+        dictateBtn.style.display = "inline-flex";
+        let rec = null;
+        let listening = false;
+        dictateBtn.addEventListener("click", function () {
+          if (listening && rec) { rec.stop(); return; }
+          rec = new SpeechRec();
+          rec.lang = "en-US";
+          rec.continuous = true;
+          rec.interimResults = false;
+          listening = true;
+          dictateBtn.textContent = "Stop Dictating…";
+          rec.onresult = function (e) {
+            const chunk = Array.from(e.results).slice(e.resultIndex).map(function (r) { return r[0].transcript; }).join(", ");
+            recapInput.value = (recapInput.value ? recapInput.value + ", " : "") + chunk;
+            updateRecapPreview();
+          };
+          rec.onend = function () {
+            listening = false;
+            dictateBtn.textContent = "Voice Dictate";
+          };
+          rec.start();
+        });
+      }
+
       renderAll();
+
+      // Auto-pull latest cloud save on load if configured
+      if (cloudCfg.token && cloudCfg.gistId) {
+        setCloudBadge("synced", "Cloud Synced");
+        pullFromCloud(true);
+      } else {
+        setCloudBadge("local", "Local");
+      }
     })();
   </script>
 </body>
